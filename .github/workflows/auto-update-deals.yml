@@ -1,0 +1,37 @@
+name: Auto Update Deals Feed
+
+on:
+  schedule:
+    # 每日台灣時間 08:00（UTC 00:00）自動檢查到期優惠與外部來源更新
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-deals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update deals feed and rebuild docs
+        run: python3 scripts/update_deals_feed.py
+
+      - name: Commit and push updated deals if changed
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/mobile/deals-data.json docs/
+          git commit -m "chore: auto-update deals feed"
+          git push
