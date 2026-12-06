@@ -1,0 +1,30 @@
+{
+  "name": "省錢結帳助手",
+  "short_name": "省錢助手",
+  "description": "免開電腦！適用蝦皮、momo、PChome、酷澎、外送與各類網購 App／網站的最佳折扣碼與信用卡回饋試算助手",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

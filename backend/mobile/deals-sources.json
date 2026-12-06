@@ -1,0 +1,9 @@
+{
+  "description": "外部公開優惠 JSON 來源清單。GitHub Actions 每日會依此設定自動抓取並合併至 deals-data.json（僅支援符合格式的公開 JSON 網址）。",
+  "schema_hint": {
+    "url": "https://example.com/deals.json",
+    "name": "來源備註名稱",
+    "enabled": true
+  },
+  "sources": []
+}

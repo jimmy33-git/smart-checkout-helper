@@ -1,0 +1,314 @@
+{
+  "version": 3,
+  "updated_at": "2026-12-06T19:33:10+08:00",
+  "notice": "雲端優惠清單（支援 GitHub Actions 每日自動更新與到期自動移除）",
+  "deals": [
+    {
+      "id": "seed-shopee-95",
+      "domain": "shopee.tw",
+      "code": "SHOPEE95",
+      "title": "範例活動碼：95 折券（上限折 $150）",
+      "discount_type": "percent",
+      "discount_value": 5,
+      "min_spend": 500,
+      "max_discount": 150,
+      "success_rate": 0.78,
+      "expires_at": null
+    },
+    {
+      "id": "seed-momo-100",
+      "domain": "momoshop.com.tw",
+      "code": "MOMO100",
+      "title": "範例活動碼：滿 $1,200 折 $100",
+      "discount_type": "fixed",
+      "discount_value": 100,
+      "min_spend": 1200,
+      "max_discount": null,
+      "success_rate": 0.8,
+      "expires_at": null
+    },
+    {
+      "id": "seed-pchome-88",
+      "domain": "24h.pchome.com.tw",
+      "code": "PCHOME88",
+      "title": "範例活動碼：全站滿 $1,500 現折 $88",
+      "discount_type": "fixed",
+      "discount_value": 88,
+      "min_spend": 1500,
+      "max_discount": null,
+      "success_rate": 0.75,
+      "expires_at": null
+    },
+    {
+      "id": "seed-coupang-150",
+      "domain": "tw.coupang.com",
+      "code": "COUPANG150",
+      "title": "範例活動碼：滿 $1,000 折 $150",
+      "discount_type": "fixed",
+      "discount_value": 150,
+      "min_spend": 1000,
+      "max_discount": null,
+      "success_rate": 0.82,
+      "expires_at": null
+    },
+    {
+      "id": "seed-books-50",
+      "domain": "books.com.tw",
+      "code": "BOOKS50",
+      "title": "範例活動碼：滿 $699 折 $50",
+      "discount_type": "fixed",
+      "discount_value": 50,
+      "min_spend": 699,
+      "max_discount": null,
+      "success_rate": 0.84,
+      "expires_at": null
+    },
+    {
+      "id": "seed-ubereats-60",
+      "domain": "ubereats.com",
+      "code": "EATS60",
+      "title": "範例活動碼：滿 $399 折 $60",
+      "discount_type": "fixed",
+      "discount_value": 60,
+      "min_spend": 399,
+      "max_discount": null,
+      "success_rate": 0.76,
+      "expires_at": null
+    },
+    {
+      "id": "seed-foodpanda-50",
+      "domain": "foodpanda.com.tw",
+      "code": "PANDA50",
+      "title": "範例活動碼：滿 $350 折 $50",
+      "discount_type": "fixed",
+      "discount_value": 50,
+      "min_spend": 350,
+      "max_discount": null,
+      "success_rate": 0.77,
+      "expires_at": null
+    },
+    {
+      "id": "seed-amazon-10",
+      "domain": "amazon.com",
+      "code": "SAVE10NOW",
+      "title": "範例活動碼：滿 $100 折 $10",
+      "discount_type": "fixed",
+      "discount_value": 10,
+      "min_spend": 100,
+      "max_discount": null,
+      "success_rate": 0.75,
+      "expires_at": null
+    },
+    {
+      "id": "seed-iherb-15",
+      "domain": "iherb.com",
+      "code": "IHERB15",
+      "title": "範例活動碼：全站 85 折（上限折 $400）",
+      "discount_type": "percent",
+      "discount_value": 15,
+      "min_spend": 1200,
+      "max_discount": 400,
+      "success_rate": 0.81,
+      "expires_at": null
+    },
+    {
+      "id": "seed-general-10",
+      "domain": "general-online",
+      "code": "WELCOME10",
+      "title": "品牌官網常見首購 9 折（上限 $500）",
+      "discount_type": "percent",
+      "discount_value": 10,
+      "min_spend": 0,
+      "max_discount": 500,
+      "success_rate": 0.72,
+      "expires_at": null
+    }
+  ],
+  "cards": [
+    {
+      "id": "cathay-cube",
+      "name": "國泰世華 CUBE 卡",
+      "bank": "國泰世華",
+      "color": "#10b981",
+      "base_rate": 0.003,
+      "rules": [
+        {
+          "label": "玩數位權益（網購指定通路 3% 範本）",
+          "domains": [
+            "shopee.tw",
+            "momoshop.com.tw",
+            "pchome.com.tw",
+            "coupang.com",
+            "amazon.com",
+            "taobao.com",
+            "general-online",
+            "localhost"
+          ],
+          "rate": 0.03,
+          "min_spend": 0,
+          "cap": null
+        },
+        {
+          "label": "樂饗購權益（外送平台 3% 範本）",
+          "domains": [
+            "ubereats.com",
+            "foodpanda.com.tw"
+          ],
+          "rate": 0.03,
+          "min_spend": 0,
+          "cap": null
+        }
+      ]
+    },
+    {
+      "id": "esun-ubear",
+      "name": "玉山 U Bear 卡",
+      "bank": "玉山銀行",
+      "color": "#14b8a6",
+      "base_rate": 0.01,
+      "rules": [
+        {
+          "label": "網購消費 3%（月上限 200 元範本）",
+          "domains": [
+            "*"
+          ],
+          "rate": 0.03,
+          "min_spend": 0,
+          "cap": 200
+        }
+      ]
+    },
+    {
+      "id": "taishin-gogo",
+      "name": "台新 @GoGo 卡",
+      "bank": "台新銀行",
+      "color": "#ef4444",
+      "base_rate": 0.003,
+      "rules": [
+        {
+          "label": "精選網購 3%（月上限 1,500 元範本）",
+          "domains": [
+            "shopee.tw",
+            "momoshop.com.tw",
+            "pchome.com.tw",
+            "coupang.com",
+            "yahoo.com",
+            "amazon.com",
+            "ubereats.com",
+            "foodpanda.com.tw",
+            "localhost"
+          ],
+          "rate": 0.03,
+          "min_spend": 0,
+          "cap": 1500
+        }
+      ]
+    },
+    {
+      "id": "ubot-linebank",
+      "name": "聯邦 LINE Bank 聯名卡",
+      "bank": "聯邦銀行",
+      "color": "#3b82f6",
+      "base_rate": 0.01,
+      "rules": [
+        {
+          "label": "指定網購加碼 4%（月上限 300 元範本）",
+          "domains": [
+            "shopee.tw",
+            "momoshop.com.tw",
+            "pchome.com.tw",
+            "coupang.com",
+            "yahoo.com",
+            "ubereats.com",
+            "foodpanda.com.tw",
+            "localhost"
+          ],
+          "rate": 0.04,
+          "min_spend": 0,
+          "cap": 300
+        }
+      ]
+    },
+    {
+      "id": "sinopac-dawho",
+      "name": "永豐 DAWHO 現金回饋卡",
+      "bank": "永豐銀行",
+      "color": "#f59e0b",
+      "base_rate": 0.01,
+      "rules": [
+        {
+          "label": "指定網購／外送加碼 7%（月上限 300 元範本）",
+          "domains": [
+            "ubereats.com",
+            "foodpanda.com.tw",
+            "books.com.tw",
+            "general-online"
+          ],
+          "rate": 0.07,
+          "min_spend": 0,
+          "cap": 300
+        }
+      ]
+    },
+    {
+      "id": "mega-emoney",
+      "name": "兆豐 e 秒刷鈦金卡",
+      "bank": "兆豐銀行",
+      "color": "#8b5cf6",
+      "base_rate": 0.005,
+      "rules": [
+        {
+          "label": "不限平台網購 3%（月上限 250 元範本）",
+          "domains": [
+            "*"
+          ],
+          "rate": 0.03,
+          "min_spend": 0,
+          "cap": 250
+        }
+      ]
+    },
+    {
+      "id": "fubon-j",
+      "name": "台北富邦 J 卡",
+      "bank": "台北富邦",
+      "color": "#0ea5e9",
+      "base_rate": 0.01,
+      "rules": [
+        {
+          "label": "海外／品牌官網加碼 3%（上限 600 元範本）",
+          "domains": [
+            "amazon.com",
+            "iherb.com",
+            "taobao.com",
+            "myshopify.com",
+            "localhost"
+          ],
+          "rate": 0.03,
+          "min_spend": 0,
+          "cap": 600
+        }
+      ]
+    },
+    {
+      "id": "dbs-eco",
+      "name": "星展 eco 永續卡",
+      "bank": "星展銀行",
+      "color": "#f43f5e",
+      "base_rate": 0.012,
+      "rules": [
+        {
+          "label": "海外指定消費 5%（上限 1,000 元範本）",
+          "domains": [
+            "amazon.com",
+            "iherb.com",
+            "taobao.com"
+          ],
+          "rate": 0.05,
+          "min_spend": 0,
+          "cap": 1000
+        }
+      ]
+    }
+  ]
+}

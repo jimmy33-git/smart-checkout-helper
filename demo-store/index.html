@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>模擬電商結帳頁｜測試最佳優惠助手</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 24px 16px 80px;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 720px) {
+      .wrap { grid-template-columns: 1fr; }
+    }
+    .box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    h1 { margin: 0 0 6px; font-size: 20px; }
+    .sub { color: #64748b; font-size: 13px; margin: 0 0 14px; }
+    .product {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 6px;
+      border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer;
+    }
+    .claim-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .claim-item {
+      border: 1px dashed #10b981;
+      background: #ecfdf5;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .claim-coupon-btn {
+      background: #10b981; color: #052e16; border: none;
+      border-radius: 8px; padding: 6px 12px; font-weight: 700; cursor: pointer;
+    }
+    .claim-coupon-btn:disabled {
+      background: #cbd5e1; color: #475569; cursor: default;
+    }
+    .coupon-row { display: flex; gap: 8px; margin: 12px 0; }
+    input[type="text"] {
+      flex: 1; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px;
+    }
+    .btn-apply {
+      background: #0f172a; color: #fff; border: none; border-radius: 8px; padding: 0 14px; cursor: pointer;
+    }
+    .btn-remove {
+      background: #fee2e2; color: #b91c1c; border: none; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 12px;
+    }
+    .msg { font-size: 12px; min-height: 18px; margin-bottom: 10px; }
+    .summary-line { display: flex; justify-content: space-between; margin: 6px 0; font-size: 14px; }
+    .total-line {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-top: 12px; padding-top: 12px; border-top: 2px solid #e2e8f0;
+      font-size: 18px; font-weight: 800;
+    }
+    del { color: #94a3b8; font-size: 13px; margin-right: 6px; font-weight: 400; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="box">
+      <h1>模擬電商結帳頁（測試沙盒）</h1>
+      <p class="sub">供驗證「自動領券 → 批次測試折扣碼 → 鎖定最省方案 → 信用卡試算」完整流程</p>
+
+      <div class="product">
+        <div>
+          <strong>無線降噪耳機 Pro</strong>
+          <div style="font-size:12px;color:#64748b;"><del>NT$2,100</del> 單價 NT$1,500</div>
+        </div>
+        <div class="qty-box">
+          <button type="button" class="qty-btn" id="qty-minus">-</button>
+          <span id="qty-val">1</span>
+          <button type="button" class="qty-btn" id="qty-plus">+</button>
+        </div>
+      </div>
+
+      <h3 style="margin:16px 0 4px;font-size:14px;">頁面可領取折價券</h3>
+      <div class="claim-list">
+        <div class="claim-item">
+          <span>賣場限時券：滿 $1,000 再折 $30</span>
+          <button type="button" class="claim-coupon-btn" data-claim-discount="30" data-min="1000">領取</button>
+        </div>
+        <div class="claim-item">
+          <span>免運加碼券：現折 $20</span>
+          <button type="button" class="claim-coupon-btn" data-claim-discount="20" data-min="0">領取</button>
+        </div>
+        <div class="claim-item">
+          <span>VIP 滿額券：滿 $3,000 折 $200</span>
+          <button type="button" class="claim-coupon-btn" data-claim-discount="200" data-min="3000">領取</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2 style="margin:0 0 8px;font-size:16px;">結帳金額明細</h2>
+
+      <label for="coupon-code-input" style="font-size:13px;color:#475569;">輸入折扣碼（可手動或交給外掛自動試碼）</label>
+      <div class="coupon-row">
+        <input id="coupon-code-input" name="coupon" type="text" placeholder="請輸入折扣碼" />
+        <button id="apply-coupon-btn" type="button" class="btn-apply">套用</button>
+      </div>
+      <div class="msg" id="coupon-msg"></div>
+      <div id="applied-chip" style="display:none;margin-bottom:8px;">
+        <span style="font-size:12px;color:#059669;">已套用折扣碼：<strong id="applied-code-text"></strong></span>
+        <button id="remove-coupon-btn" type="button" class="btn-remove">移除</button>
+      </div>
+
+      <div class="summary-line">
+        <span>商品小計</span>
+        <span id="subtotal-text">NT$1,500</span>
+      </div>
+      <div class="summary-line">
+        <span>頁面折價券折抵</span>
+        <span id="claimed-discount-text">-NT$0</span>
+      </div>
+      <div class="summary-line">
+        <span>折扣碼折抵</span>
+        <span id="code-discount-text">-NT$0</span>
+      </div>
+      <div class="total-line">
+        <span>應付總額</span>
+        <span>
+          <del id="original-strike">NT$2,100</del>
+          <span id="final-total" data-checkout-total>NT$1,500</span>
+        </span>
+      </div>
+    </section>
+  </div>
+
+  <script src="/demo/demo.js"></script>
+</body>
+</html>

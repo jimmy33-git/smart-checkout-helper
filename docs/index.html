@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="省錢助手" />
+  <meta name="description" content="免開電腦！適用蝦皮、momo、PChome、酷澎、外送與各類網購 App／網站的最佳折扣碼與信用卡回饋試算助手。" />
+  <title>省錢結帳助手</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./mobile.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+          </svg>
+        </div>
+        <div>
+          <h1>省錢結帳助手</h1>
+          <p class="subtitle">免開電腦・全平台離線可用</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="install-btn" type="button" class="install-btn" style="display:none;">安裝 App</button>
+        <span id="conn-badge" class="badge badge-ok">
+          <span class="dot"></span>
+          <span id="conn-text">離線可用</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- 分頁 1：最佳優惠試算 -->
+      <section id="tab-calc" class="tab-panel active">
+        <!-- 平台選擇區 -->
+        <div class="glass-card">
+          <div class="card-head">
+            <span class="section-label">購物平台 / App</span>
+            <span id="platform-category-pill" class="micro-pill">綜合電商</span>
+          </div>
+
+          <div class="chip-scroll" id="store-chips" role="listbox" aria-label="選擇購物平台"></div>
+
+          <div class="url-input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input id="custom-domain" type="text" value="shopee.tw" placeholder="貼上任一網購網址或商店網域（如 shopee.tw）" autocomplete="off" autocapitalize="none" />
+          </div>
+        </div>
+
+        <!-- 金額與 App 折抵輸入 -->
+        <div class="glass-card amount-card">
+          <div class="card-head">
+            <label class="section-label" for="cart-amount">結帳總金額（TWD）</label>
+            <span class="hint-inline">即時比較最佳刷卡組合</span>
+          </div>
+
+          <div class="amount-hero-input">
+            <span class="currency-prefix">NT$</span>
+            <input id="cart-amount" type="number" inputmode="decimal" min="0" step="1" value="1500" aria-label="結帳總金額" />
+          </div>
+
+          <div class="quick-amounts" id="quick-amounts">
+            <button type="button" class="quick-btn" data-amt="500">$500</button>
+            <button type="button" class="quick-btn" data-amt="1000">$1,000</button>
+            <button type="button" class="quick-btn active" data-amt="1500">$1,500</button>
+            <button type="button" class="quick-btn" data-amt="3000">$3,000</button>
+            <button type="button" class="quick-btn" data-amt="5000">$5,000</button>
+          </div>
+
+          <div class="manual-discount-box">
+            <div class="manual-discount-label">
+              <span>App 內建券已折抵（選填）</span>
+              <small>例如蝦皮 App 免運/賣場券直接折的金額</small>
+            </div>
+            <div class="manual-input-wrap">
+              <span>-NT$</span>
+              <input id="manual-discount" type="number" inputmode="decimal" min="0" step="1" value="" placeholder="0" aria-label="App 內建券已折抵金額" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero 最佳省錢組合卡片 -->
+        <div id="best-result-box" class="best-hero">
+          <div class="best-header">計算中...</div>
+        </div>
+
+        <!-- 該平台可用折扣碼 -->
+        <div class="glass-card">
+          <div class="card-head">
+            <h2>此平台可用折扣碼</h2>
+            <button type="button" class="link-btn" id="goto-add-deal">＋ 新增折扣碼</button>
+          </div>
+          <div id="deals-list" class="deals-list"></div>
+        </div>
+
+        <!-- 完整組合排序比較 -->
+        <div class="glass-card">
+          <div class="card-head">
+            <h2>所有「優惠 × 刷卡」排行</h2>
+            <span id="combo-count-pill" class="micro-pill">Top 8</span>
+          </div>
+          <div id="combos-list" class="combos-list"></div>
+        </div>
+      </section>
+
+      <!-- 分頁 2：折扣碼庫（新增與管理） -->
+      <section id="tab-deals" class="tab-panel">
+        <div class="glass-card">
+          <div class="card-head">
+            <h2>新增折扣碼</h2>
+            <span class="micro-pill">本機永久保存</span>
+          </div>
+          <p class="hint-text">支援各類型網購 App 與網站。儲存後立刻參與試算，免開電腦就能用。</p>
+
+          <form id="mobile-deal-form" class="mobile-form">
+            <label class="field-label">適用購物平台
+              <select id="new-deal-domain"></select>
+            </label>
+            <div id="custom-deal-domain-wrap" style="display:none;">
+              <label class="field-label">自訂商店網域或名稱
+                <input id="new-deal-custom-domain" type="text" placeholder="例如 uniqlo.com 或 品牌官網" autocapitalize="none" />
+              </label>
+            </div>
+            <div class="input-row">
+              <label class="field-label">折扣碼（自動大寫）
+                <input id="new-deal-code" type="text" required placeholder="例如 VIP200" autocapitalize="characters" />
+              </label>
+              <label class="field-label">說明名稱
+                <input id="new-deal-title" type="text" required placeholder="滿兩千折兩百" />
+              </label>
+            </div>
+            <div class="input-row">
+              <label class="field-label">折扣類型
+                <select id="new-deal-type">
+                  <option value="fixed">折抵現金（元）</option>
+                  <option value="percent">百分比折扣（如 15 = 85 折）</option>
+                </select>
+              </label>
+              <label class="field-label">折抵數值
+                <input id="new-deal-value" type="number" inputmode="decimal" step="0.01" required value="100" />
+              </label>
+            </div>
+            <div class="input-row">
+              <label class="field-label">最低消費門檻（元）
+                <input id="new-deal-min" type="number" inputmode="decimal" step="1" value="0" />
+              </label>
+              <label class="field-label">折抵上限（選填）
+                <input id="new-deal-max" type="number" inputmode="decimal" step="1" placeholder="無上限留空" />
+              </label>
+            </div>
+            <button type="submit" class="btn-primary full-btn">儲存折扣碼</button>
+          </form>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-head">
+            <h2>所有已存折扣碼 (<span id="all-deals-count">0</span>)</h2>
+            <select id="deals-filter-domain" class="compact-select" aria-label="篩選平台折扣碼">
+              <option value="ALL">全部平台</option>
+            </select>
+          </div>
+          <div id="all-deals-list" class="deals-list"></div>
+        </div>
+      </section>
+
+      <!-- 分頁 3：我的信用卡錢包 -->
+      <section id="tab-cards" class="tab-panel">
+        <div class="glass-card">
+          <div class="card-head">
+            <h2>我的信用卡（已啟用 <span id="card-count">0</span> 張）</h2>
+            <button type="button" class="link-btn" id="toggle-add-card-btn">＋ 自訂卡片</button>
+          </div>
+          <p class="hint-text">開啟你持有的卡片，結帳試算只會推薦你真正有的卡。</p>
+
+          <!-- 新增自訂信用卡表單（預設收合） -->
+          <form id="custom-card-form" class="mobile-form sub-panel" style="display:none;">
+            <div class="input-row">
+              <label class="field-label">卡片名稱
+                <input id="new-card-name" type="text" required placeholder="例如 國泰蝦皮聯名卡" />
+              </label>
+              <label class="field-label">發卡銀行
+                <input id="new-card-bank" type="text" required placeholder="例如 國泰世華" />
+              </label>
+            </div>
+            <div class="input-row">
+              <label class="field-label">一般消費回饋（%）
+                <input id="new-card-base" type="number" inputmode="decimal" step="0.1" min="0" max="50" required value="0.5" />
+              </label>
+              <label class="field-label">網購加碼回饋（%）
+                <input id="new-card-bonus" type="number" inputmode="decimal" step="0.1" min="0" max="50" required value="4" />
+              </label>
+            </div>
+            <div class="input-row">
+              <label class="field-label">加碼每月上限（元，選填）
+                <input id="new-card-cap" type="number" inputmode="decimal" step="1" min="0" placeholder="無上限留空" />
+              </label>
+              <label class="field-label">加碼適用範圍
+                <select id="new-card-scope">
+                  <option value="all-online">全網購／各類電商通用</option>
+                  <option value="shopee.tw">蝦皮購物專用</option>
+                  <option value="momoshop.com.tw">momo 購物網專用</option>
+                  <option value="food-delivery">外送平台（Uber Eats / foodpanda）</option>
+                  <option value="overseas">海外電商（Amazon / iHerb / 淘寶）</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-actions-row">
+              <button type="button" class="btn-ghost" id="cancel-add-card-btn">取消</button>
+              <button type="submit" class="btn-primary">加入錢包</button>
+            </div>
+          </form>
+
+          <div id="cards-checklist" class="cards-checklist"></div>
+        </div>
+      </section>
+
+      <!-- 分頁 4：安裝與備份設定 -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="glass-card">
+          <div class="card-head">
+            <h2>雲端優惠自動更新</h2>
+            <span class="micro-pill">每日自動同步</span>
+          </div>
+          <p class="hint-text">透過 GitHub Actions 每天定時更新最新優惠並下架過期折扣碼；手機打開就會背景自動拉取。</p>
+          <div class="deal-item" style="margin-bottom: 10px;">
+            <div class="deal-main">
+              <div class="deal-code-row">
+                <span class="deal-code" style="font-size: 13px;" id="cloud-updated-at">尚未檢查雲端清單</span>
+              </div>
+              <div class="deal-desc" id="cloud-sync-detail">連網時會自動合併最新官方優惠，同時保留你自訂的折扣碼。</div>
+            </div>
+          </div>
+          <button type="button" id="check-cloud-btn" class="btn-primary full-btn">立即檢查最新優惠</button>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-head">
+            <h2>加到手機主畫面（免開電腦）</h2>
+            <span class="micro-pill">離線 PWA</span>
+          </div>
+          <p class="hint-text">只要加入主畫面，之後不用開電腦、沒網路也能像原生 App 一樣一秒開啟試算。</p>
+
+          <div class="guide-grid">
+            <div class="guide-item">
+              <div class="guide-badge">iPhone / Safari</div>
+              <ol>
+                <li>用 Safari 開啟此網址</li>
+                <li>點底部中間的「分享」按鈕（方框箭頭）</li>
+                <li>往下滑點選「加入主畫面」即可完成</li>
+              </ol>
+            </div>
+            <div class="guide-item">
+              <div class="guide-badge">Android / Chrome</div>
+              <ol>
+                <li>用 Chrome 開啟此網址</li>
+                <li>點右上角「⋮」選單或上方「安裝 App」</li>
+                <li>選擇「安裝應用程式／加到主畫面」</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-head">
+            <h2>資料備份與還原</h2>
+            <span class="micro-pill">JSON</span>
+          </div>
+          <p class="hint-text">你的自訂折扣碼與信用卡都保存在這支手機本機中。換手機前可先匯出備份檔。</p>
+          <div class="settings-actions">
+            <button type="button" id="export-btn" class="btn-secondary">匯出資料備份 (.json)</button>
+            <label class="btn-secondary file-btn">
+              匯入還原備份
+              <input type="file" id="import-file" accept=".json,application/json" hidden />
+            </label>
+          </div>
+          <div class="settings-divider"></div>
+          <div class="settings-actions">
+            <button type="button" id="sync-btn" class="btn-ghost">嘗試從區網電腦同步</button>
+            <button type="button" id="reset-btn" class="btn-danger-ghost">重置為預設資料</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部 App 導覽列 -->
+    <nav class="bottom-nav" aria-label="主要導覽">
+      <button type="button" class="nav-btn active" data-tab="calc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="16" height="20" x="4" y="2" rx="2" />
+          <line x1="8" x2="16" y1="6" y2="6" />
+          <line x1="16" x2="16" y1="14" y2="18" />
+          <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01" />
+        </svg>
+        <span>試算</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="deals">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+          <path d="m9 15 6-6" />
+          <circle cx="9.5" cy="9.5" r=".5" fill="currentColor" />
+          <circle cx="14.5" cy="14.5" r=".5" fill="currentColor" />
+        </svg>
+        <span>折扣碼</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="cards">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="20" height="14" x="2" y="5" rx="2" />
+          <line x1="2" x2="22" y1="10" y2="10" />
+        </svg>
+        <span>錢包</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <span>設定</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./mobile.js"></script>
+</body>
+</html>

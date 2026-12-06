@@ -1,0 +1,130 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 360px;
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 12px;
+}
+
+.head h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.head p {
+  margin: 3px 0 10px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: #cbd5e1;
+  margin-bottom: 5px;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 13px;
+}
+
+.grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.btn-primary {
+  width: 100%;
+  background: #10b981;
+  color: #052e16;
+  border: none;
+  border-radius: 8px;
+  padding: 9px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: #334155;
+  color: #f8fafc;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.status {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #fbbf24;
+}
+
+.cards-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.card-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  background: #0f172a;
+  padding: 7px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.card-row input {
+  accent-color: #10b981;
+}
+
+.links {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 2px;
+  font-size: 12px;
+}
+
+.links a {
+  color: #6ee7b7;
+  text-decoration: none;
+}

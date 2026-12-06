@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智慧結帳最佳優惠助手｜管理後台</title>
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>智慧結帳最佳優惠助手 — 管理後台</h1>
+      <p class="sub">統一維護折扣碼庫、信用卡回饋規則與遠端站點選擇器</p>
+    </div>
+    <div class="quick-links">
+      <a href="/demo/" target="_blank" class="btn-link">開啟模擬結帳頁</a>
+      <a href="/mobile/" target="_blank" class="btn-link">預覽手機 PWA</a>
+    </div>
+  </header>
+
+  <section class="lan-banner" id="lan-banner">
+    正在讀取本機與手機連線資訊...
+  </section>
+
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-panel="deals">折扣碼管理</button>
+    <button class="nav-tab" data-panel="cards">信用卡規則管理</button>
+    <button class="nav-tab" data-panel="adapters">站點選擇器熱更新</button>
+  </nav>
+
+  <main class="main">
+    <!-- 折扣碼管理 -->
+    <section id="panel-deals" class="panel active">
+      <div class="grid-two">
+        <div class="card">
+          <h2>新增 / 更新折扣碼</h2>
+          <form id="deal-form" class="form">
+            <label>商店網域 <input id="deal-domain" required placeholder="例如 momoshop.com.tw 或 localhost" /></label>
+            <label>折扣碼 <input id="deal-code" required placeholder="例如 SAVE150" /></label>
+            <label>說明標題 <input id="deal-title" required placeholder="例如 滿千現折 $150" /></label>
+            <div class="row-two">
+              <label>折抵類型
+                <select id="deal-type">
+                  <option value="fixed">固定金額（元）</option>
+                  <option value="percent">百分比折扣（% Off）</option>
+                </select>
+              </label>
+              <label>折抵數值 <input id="deal-value" type="number" step="0.01" required value="100" /></label>
+            </div>
+            <div class="row-two">
+              <label>最低消費門檻 <input id="deal-min" type="number" step="1" value="0" /></label>
+              <label>折抵上限（選填） <input id="deal-max" type="number" step="1" placeholder="無上限留空" /></label>
+            </div>
+            <button type="submit" class="btn-primary">儲存折扣碼</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>折扣碼清單（依成功率排序）</h2>
+            <input id="deal-filter" placeholder="篩選網域..." />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>網域</th>
+                  <th>折扣碼</th>
+                  <th>規則說明</th>
+                  <th>成功 / 失敗</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="deals-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 信用卡規則管理 -->
+    <section id="panel-cards" class="panel">
+      <div class="grid-two">
+        <div class="card">
+          <h2>新增 / 編輯信用卡回饋範本</h2>
+          <form id="card-form" class="form">
+            <label>卡片代號 ID <input id="card-id" required placeholder="例如 my-card-1" /></label>
+            <label>卡片名稱 <input id="card-name" required placeholder="例如 國泰世華 CUBE 卡" /></label>
+            <div class="row-two">
+              <label>發卡銀行 <input id="card-bank" required placeholder="例如 國泰世華" /></label>
+              <label>一般消費回饋率（如 0.01 代表 1%） <input id="card-base" type="number" step="0.001" value="0.01" /></label>
+            </div>
+            <label>通路加碼規則（JSON 陣列）
+              <textarea id="card-rules" rows="7">[
+  {
+    "label": "網購指定通路 3%",
+    "domains": ["momoshop.com.tw", "pchome.com.tw", "shopee.tw", "localhost"],
+    "rate": 0.03,
+    "min_spend": 0,
+    "cap": 300
+  }
+]</textarea>
+            </label>
+            <button type="submit" class="btn-primary">儲存信用卡規則</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>已收錄信用卡</h2>
+          <div id="cards-list" class="cards-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 站點選擇器熱更新 -->
+    <section id="panel-adapters" class="panel">
+      <div class="grid-two">
+        <div class="card">
+          <h2>編輯遠端站點選擇器</h2>
+          <form id="adapter-form" class="form">
+            <label>商店網域 <input id="adapter-domain" required placeholder="例如 shopee.tw" /></label>
+            <label>站點名稱 <input id="adapter-name" required placeholder="例如 蝦皮購物" /></label>
+            <label>選擇器設定 JSON
+              <textarea id="adapter-config" rows="12"></textarea>
+            </label>
+            <button type="submit" class="btn-primary">發布遠端熱更新</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>現有站點設定（點選載入編輯）</h2>
+          <div id="adapters-list" class="cards-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="admin-toast" class="toast"></div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

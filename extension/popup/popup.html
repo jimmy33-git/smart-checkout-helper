@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智慧結帳最佳優惠助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="head">
+    <h1>智慧結帳最佳優惠助手</h1>
+    <p>同步設定與我的信用卡回饋清單</p>
+  </header>
+
+  <section class="card">
+    <label for="api-url">後端伺服器位址（手機可填 Mac 區網 IP）</label>
+    <div class="row">
+      <input id="api-url" type="text" placeholder="http://127.0.0.1:8787" />
+      <button id="test-conn-btn" type="button" class="btn-secondary">測試</button>
+    </div>
+    <div id="conn-status" class="status">尚未檢查連線</div>
+  </section>
+
+  <section class="card">
+    <h2>我的信用卡（將自動參與最佳組合試算）</h2>
+    <div id="cards-box" class="cards-box">載入中...</div>
+  </section>
+
+  <section class="card">
+    <h2>安全節流設定</h2>
+    <div class="grid-two">
+      <label>單次最多試碼數
+        <input id="max-test" type="number" min="1" max="25" value="10" />
+      </label>
+      <label>試碼最小間隔 (ms)
+        <input id="throttle-min" type="number" min="300" step="100" value="700" />
+      </label>
+    </div>
+    <button id="save-btn" type="button" class="btn-primary">儲存並同步設定</button>
+  </section>
+
+  <footer class="links">
+    <a id="link-admin" href="#" target="_blank">管理後台</a>
+    <a id="link-mobile" href="#" target="_blank">手機 PWA</a>
+    <a id="link-demo" href="#" target="_blank">模擬結帳頁</a>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
